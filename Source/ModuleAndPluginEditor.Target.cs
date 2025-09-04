@@ -11,5 +11,7 @@ public class ModuleAndPluginEditorTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.V5;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_5;
 		ExtraModuleNames.Add("ModuleAndPlugin");
+		ExtraModuleNames.Add("Test");
+		ExtraModuleNames.Add("Temporary");
 	}
 }

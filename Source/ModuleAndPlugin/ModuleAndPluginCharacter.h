@@ -46,7 +46,8 @@ class AModuleAndPluginCharacter : public ACharacter
 
 public:
 	AModuleAndPluginCharacter();
-	
+
+	virtual void BeginPlay() override;
 
 protected:
 

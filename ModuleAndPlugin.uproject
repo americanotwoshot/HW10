@@ -5,9 +5,22 @@
 	"Description": "",
 	"Modules": [
 		{
+			"Name": "Test",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		},
+		{
 			"Name": "ModuleAndPlugin",
 			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine",
+				"Test",
+				"Temporary"
+			]
 		}
 	],
 	"Plugins": [
@@ -17,6 +30,10 @@
 			"TargetAllowList": [
 				"Editor"
 			]
+		},
+		{
+			"Name": "Temporary",
+			"Enabled": true
 		}
 	]
 }

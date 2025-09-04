@@ -10,8 +10,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
-#include "Test/TestActor.h"
-#include "Temporary/TemporaryActor.h"
+#include "Kismet/KismetSystemLibrary.h"
+#include "Temporary/CharacterMovementData.h"
+#include "Test/Character/CharacterCameraData.h"
 
 DEFINE_LOG_CATEGORY(LogTemplateCharacter);
 
@@ -60,8 +61,27 @@ void AModuleAndPluginCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	GetWorld()->SpawnActor(ATestActor::StaticClass());
-	GetWorld()->SpawnActor(ATemporaryActor::StaticClass());
+	SetCharacterData();
+}
+
+void AModuleAndPluginCharacter::SetCharacterData()
+{
+	TObjectPtr<UCharacterCameraData> CameraData = NewObject<UCharacterCameraData>();
+	TObjectPtr<UCharacterMovementData> MovementData = NewObject<UCharacterMovementData>();
+
+	if (CameraData)
+	{
+		CameraBoom->TargetArmLength = CameraData->TargetArmLength;
+		CameraBoom->SocketOffset = CameraData->SocketOffset;
+		UKismetSystemLibrary::PrintString(this, TEXT("Set Character Camera Data"));
+	}
+
+	if (MovementData)
+	{
+		GetCharacterMovement()->MaxWalkSpeed = MovementData->MaxWalkSpeed;
+		GetCharacterMovement()->JumpZVelocity = MovementData->JumpVelocity;
+		UKismetSystemLibrary::PrintString(this, TEXT("Set Character Movement Data"));
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////

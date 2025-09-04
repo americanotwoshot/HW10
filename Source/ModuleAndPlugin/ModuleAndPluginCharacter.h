@@ -49,6 +49,8 @@ public:
 
 	virtual void BeginPlay() override;
 
+	void SetCharacterData();
+
 protected:
 
 	/** Called for movement input */
